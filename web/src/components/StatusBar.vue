@@ -4,6 +4,7 @@ import { BatteryFull, BatteryLow, Lock, Mic, Volume2 } from '@lucide/vue'
 import { useDeviceStore } from '@/stores/device'
 import { useChannelStore } from '@/stores/channel'
 import { useSettingsStore } from '@/stores/settings'
+import { t } from '@/utils/locale'
 
 const device = useDeviceStore()
 const channel = useChannelStore()
@@ -30,7 +31,7 @@ const bars = computed(() => (device.config?.signal ? Math.ceil(device.signal / 2
       :class="channel.selfTalking ? 'bg-danger text-white' : 'bg-bg-muted text-text-primary'"
     >
       <Mic v-if="channel.selfTalking" :size="10" />
-      <span v-else class="text-text-muted">CH</span>
+      <span v-else class="text-text-muted">{{ t('ui_channel_short') }}</span>
       <span class="tabular-nums">{{ channel.channel.id }}</span>
       <Lock v-if="channel.channel.locked && !channel.selfTalking" :size="10" class="text-warning" />
     </span>

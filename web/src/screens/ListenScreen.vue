@@ -56,7 +56,7 @@ async function add() {
           <span class="block truncate text-sm font-semibold">{{ ch.label ?? t('ui_open_channel') }}</span>
           <span class="block text-[11px] text-text-muted">{{ t('ui_people', ch.members.length) }}</span>
         </span>
-        <button type="button" class="rounded-full p-1 text-text-muted hover:bg-bg-muted hover:text-danger" aria-label="Remove" @click="channel.RemoveListen(ch.id)">
+        <button type="button" class="rounded-full p-1 text-text-muted hover:bg-bg-muted hover:text-danger" :aria-label="t('ui_remove')" @click="channel.RemoveListen(ch.id)">
           <X :size="14" />
         </button>
       </div>

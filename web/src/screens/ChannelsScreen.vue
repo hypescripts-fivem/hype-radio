@@ -54,7 +54,7 @@ async function connect(id: number) {
           <span class="block text-[11px] text-text-muted">{{ channel.channel?.id === fav.channel ? t('ui_connected') : t('ui_tap_connect') }}</span>
         </span>
       </button>
-      <button type="button" class="rounded-full p-1 text-text-muted hover:bg-bg-muted hover:text-danger" aria-label="Remove" @click="channel.RemoveFavorite(fav.channel)">
+      <button type="button" class="rounded-full p-1 text-text-muted hover:bg-bg-muted hover:text-danger" :aria-label="t('ui_remove')" @click="channel.RemoveFavorite(fav.channel)">
         <X :size="14" />
       </button>
     </div>

@@ -5,6 +5,7 @@ import { useDeviceStore } from '@/stores/device'
 import { useChannelStore } from '@/stores/channel'
 import { useSettingsStore } from '@/stores/settings'
 import { useDrag } from '@/composables/useDrag'
+import { t } from '@/utils/locale'
 
 const device = useDeviceStore()
 const channel = useChannelStore()
@@ -62,7 +63,7 @@ const listenTalkers = computed(() => (device.memberList?.showListenIn ? channel.
 
       <div class="flex items-center gap-2 px-2.5 pt-2 pb-1">
         <RadioTower :size="14" :class="channel.selfTalking ? 'text-danger' : 'text-white/60'" />
-        <span class="font-mono text-sm font-bold tabular-nums">CH {{ channel.channel.id }}</span>
+        <span class="font-mono text-sm font-bold tabular-nums">{{ t('ui_channel_short') }} {{ channel.channel.id }}</span>
         <Lock v-if="channel.channel.locked" :size="11" class="text-warning" />
         <span class="min-w-0 flex-1 truncate text-[11px] font-semibold text-white/50">{{ channel.channel.label }}</span>
         <span class="text-[11px] font-semibold text-white/80 tabular-nums">{{ channel.channel.members.length }}</span>
@@ -89,7 +90,7 @@ const listenTalkers = computed(() => (device.memberList?.showListenIn ? channel.
         <li v-for="talker in listenTalkers" :key="`${talker.channelId}-${talker.id}`" class="flex items-center gap-2 px-2.5 py-1 text-xs text-warning">
           <Headphones :size="12" class="shrink-0" />
           <span class="min-w-0 flex-1 truncate font-semibold">{{ talker.name }}</span>
-          <span class="shrink-0 font-mono text-[10px] font-bold opacity-70">CH {{ talker.channelId }}</span>
+          <span class="shrink-0 font-mono text-[10px] font-bold opacity-70">{{ t('ui_channel_short') }} {{ talker.channelId }}</span>
         </li>
       </ul>
     </div>

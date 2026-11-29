@@ -45,7 +45,7 @@ async function leave() {
 function toggleFavorite() {
   const current = channel.channel
   if (!current) return
-  const result = channel.ToggleFavorite(current.id, current.label ?? `CH ${current.id}`)
+  const result = channel.ToggleFavorite(current.id, current.label ?? `${t('ui_channel_short')} ${current.id}`)
   if (result === 'full') toasts.Push('error', errorText('full'))
   else toasts.Push(result === 'added' ? 'success' : 'info', t(result === 'added' ? 'ui_added_favorite' : 'ui_removed_favorite'))
 }
@@ -86,7 +86,7 @@ const initials = (name: string) =>
           </div>
           <Badge v-if="channel.selfTalking" variant="danger" class="mt-1 !gap-1">
             <Mic :size="12" />
-            TX
+            {{ t('ui_tx') }}
           </Badge>
           <Badge v-else variant="outline" class="mt-1 !gap-1">
             <Users :size="12" />

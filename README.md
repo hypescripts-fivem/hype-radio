@@ -142,7 +142,7 @@ No item image is included. Add a `radio.png` to your inventory's image folder if
 
 **4. Channels.** In `config/config.lua`, set up your channels under `categories` and list your emergency channels under `emergencyChannels`. Job names must match your framework's job names. Config errors (duplicate or out of range channel ids) are printed in the server console on start.
 
-**5. Set the language** (`en` and `tr` included, add more in `locales/`):
+**5. Set the language** (`en`, `tr`, `de`, `es`, `fr`, `pt`, `ar`, `zh`, `hi` and `bn` included, add more in `locales/`):
 
 ```cfg
 setr ox:locale "en"

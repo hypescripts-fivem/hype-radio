@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useDeviceStore } from '@/stores/device'
 import { useSettingsStore } from '@/stores/settings'
+import { t } from '@/utils/locale'
 
 const FRAME = { width: 475, height: 1132 }
 const SCREEN = { x: 109, y: 534, width: 256, height: 420 }
@@ -64,8 +65,8 @@ onBeforeUnmount(() => observer?.disconnect())
       </div>
     </div>
 
-    <button type="button" aria-label="Power" class="absolute rounded-full transition hover:bg-white/10" :style="KEYS.power" @click="device.TogglePower()" />
-    <button type="button" aria-label="Volume +" class="absolute rounded-full transition hover:bg-white/10" :style="KEYS.volumeUp" @click="settings.Set({ volume: settings.volume + 10 })" />
-    <button type="button" aria-label="Volume -" class="absolute rounded-full transition hover:bg-white/10" :style="KEYS.volumeDown" @click="settings.Set({ volume: settings.volume - 10 })" />
+    <button type="button" :aria-label="t('ui_power')" class="absolute rounded-full transition hover:bg-white/10" :style="KEYS.power" @click="device.TogglePower()" />
+    <button type="button" :aria-label="t('ui_volume_up')" class="absolute rounded-full transition hover:bg-white/10" :style="KEYS.volumeUp" @click="settings.Set({ volume: settings.volume + 10 })" />
+    <button type="button" :aria-label="t('ui_volume_down')" class="absolute rounded-full transition hover:bg-white/10" :style="KEYS.volumeDown" @click="settings.Set({ volume: settings.volume - 10 })" />
   </div>
 </template>

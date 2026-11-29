@@ -24,10 +24,10 @@ const channel = useChannelStore()
       <span class="min-w-0 flex-1">
         <span class="block truncate text-sm font-bold">{{ alert.name }}</span>
         <span class="block text-[11px] opacity-85">
-          {{ t('ui_panic_pressed') }} · CH {{ alert.channelId }}<template v-if="alert.callsign"> · {{ alert.callsign }}</template>
+          {{ t('ui_panic_pressed') }} · {{ t('ui_channel_short') }} {{ alert.channelId }}<template v-if="alert.callsign"> · {{ alert.callsign }}</template>
         </span>
       </span>
-      <button type="button" class="rounded-lg p-1 opacity-80 hover:bg-white/20 hover:opacity-100" aria-label="Dismiss" @click="channel.ClearPanic(alert.memberId)">
+      <button type="button" class="rounded-lg p-1 opacity-80 hover:bg-white/20 hover:opacity-100" :aria-label="t('ui_dismiss')" @click="channel.ClearPanic(alert.memberId)">
         <X :size="14" />
       </button>
     </div>
