@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="tebex/thumbnail-1920x1080.png" alt="hype-radio" width="100%">
+
 
 # hype-radio
 
